@@ -9,35 +9,10 @@
   --dim: #94a3b8;
 }
 
-/* PURE GOTH (BLACK & GREY) */
-body.theme-puregoth {
-  --bg: #000000; --card: #0d0d0d; --sub: #171717; --border: #333333;
-  --accent: #d4d4d8; --accent2: #71717a; --text: #f4f4f5; --dim: #a1a1aa;
-  background-image: none;
-}
-
-/* DEEP BLUE */
-body.theme-blue {
-  --bg: #020817; --card: #09152e; --sub: #0f2147; --border: #1d4ed8;
-  --accent: #38bdf8; --accent2: #60a5fa;
-  background-image: radial-gradient(circle at 50% 0%, #0c2454 0%, #020817 75%);
-}
-
-/* MIDNIGHT PURPLE */
-body.theme-purple {
-  --bg: #090412; --card: #140a26; --sub: #1f103b; --border: #581c87;
-  --accent: #c084fc; --accent2: #e879f9;
-  background-image: radial-gradient(circle at 50% 0%, #240e47 0%, #090412 75%);
-}
-
-/* MUSIC NOTE STAGE */
-body.theme-music {
-  --bg: #08070d; --card: #12101c; --sub: #1b1829; --border: #3f3663;
-  --accent: #f43f5e; --accent2: #38bdf8;
-  background-image: none;
-}
-
-/* EXTRA PRESETS */
+body.theme-puregoth { --bg: #000000; --card: #0d0d0d; --sub: #171717; --border: #333333; --accent: #d4d4d8; --accent2: #71717a; --text: #f4f4f5; --dim: #a1a1aa; background-image: none; }
+body.theme-blue { --bg: #020817; --card: #09152e; --sub: #0f2147; --border: #1d4ed8; --accent: #38bdf8; --accent2: #60a5fa; background-image: radial-gradient(circle at 50% 0%, #0c2454 0%, #020817 75%); }
+body.theme-purple { --bg: #090412; --card: #140a26; --sub: #1f103b; --border: #581c87; --accent: #c084fc; --accent2: #e879f9; background-image: radial-gradient(circle at 50% 0%, #240e47 0%, #090412 75%); }
+body.theme-music { --bg: #08070d; --card: #12101c; --sub: #1b1829; --border: #3f3663; --accent: #f43f5e; --accent2: #38bdf8; background-image: none; }
 body.theme-vampire { --bg: #070405; --card: #140b0e; --sub: #1f1116; --border: #691926; --accent: #ef4444; --accent2: #c084fc; background-image: none; }
 body.theme-trans { --bg: #0b0d14; --card: #151a2b; --sub: #1b2136; --border: #2b3554; --accent: #5bcefa; --accent2: #f5a9b8; background-image: none; }
 body.theme-forest { --bg: #050f0b; --card: #0c1c16; --sub: #122920; --border: #225442; --accent: #34d399; --accent2: #fbbf24; background-image: none; }
@@ -45,13 +20,11 @@ body.theme-cyber { --bg: #050912; --card: #0c1426; --sub: #121f3b; --border: #1e
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-
-/* REALISTIC MULTI-LAYER STARRY NIGHT SKY (DEFAULT) */
 body {
   margin: 0; font-family: Arial, sans-serif; background-color: var(--bg); color: var(--text);
   background-image:
-    radial-gradient(ellipse at 70% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 25% 75%, rgba(168, 85, 247, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+    radial-gradient(ellipse at 25% 75%, rgba(168, 85, 247, 0.12) 0%, transparent 55%),
     radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, transparent),
     radial-gradient(1px 1px at 90px 40px, #bae6fd, transparent),
     radial-gradient(2px 2px at 160px 120px, #ffffff, transparent),
@@ -63,30 +36,20 @@ body {
 }
 .hidden { display: none !important; }
 
-/* SHOOTING STARS & MUSIC NOTES LAYER */
 .sky-fx { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.shooting-star {
-  position: absolute; top: 8%; left: 85%; width: 130px; height: 2px;
-  background: linear-gradient(90deg, #ffffff, var(--accent), transparent);
-  opacity: 0; transform: rotate(-35deg); animation: shoot 6.5s linear infinite;
-}
+.shooting-star { position: absolute; top: 8%; left: 85%; width: 130px; height: 2px; background: linear-gradient(90deg, #ffffff, var(--accent), transparent); opacity: 0; transform: rotate(-35deg); animation: shoot 6.5s linear infinite; }
 .shooting-star:nth-child(2) { top: 38%; left: 95%; animation-delay: 3.2s; animation-duration: 8.5s; }
-@keyframes shoot {
-  0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
-  8% { opacity: 0.95; }
-  22% { transform: translate(-720px, 500px) rotate(-35deg); opacity: 0; }
-  100% { opacity: 0; }
-}
-.music-fx { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 0; color: rgba(244, 63, 94, 0.14); font-size: 32px; font-weight: 900; }
+@keyframes shoot { 0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; } 8% { opacity: 0.95; } 22% { transform: translate(-720px, 500px) rotate(-35deg); opacity: 0; } 100% { opacity: 0; } }
+
+.music-fx { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 0; color: rgba(244, 63, 94, 0.16); font-size: 34px; font-weight: 900; }
 body.theme-music .music-fx { display: block; }
 body.theme-music .sky-fx { display: none; }
 .music-fx span { position: absolute; animation: floatNote 9s ease-in-out infinite; }
 .music-fx span:nth-child(1) { top: 15%; left: 10%; }
-.music-fx span:nth-child(2) { top: 45%; left: 82%; animation-delay: 2s; font-size: 40px; color: rgba(56, 189, 248, 0.14); }
+.music-fx span:nth-child(2) { top: 45%; left: 82%; animation-delay: 2s; font-size: 42px; color: rgba(56, 189, 248, 0.16); }
 .music-fx span:nth-child(3) { top: 75%; left: 20%; animation-delay: 4s; }
-.music-fx span:nth-child(4) { top: 28%; left: 55%; animation-delay: 6s; font-size: 26px; }
+.music-fx span:nth-child(4) { top: 28%; left: 55%; animation-delay: 6s; font-size: 28px; }
 @keyframes floatNote { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-22px) rotate(8deg); } }
-/* 3-MODE DECOY SHIELD */
 .decoy { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
 .decoy-history { background-color: #ffffff; color: #111827; }
 .decoy-calc { background-color: #1e293b; color: #f8fafc; }
@@ -106,7 +69,7 @@ body.theme-music .sky-fx { display: none; }
 .pin-input { text-align: center; font-size: 24px; letter-spacing: 8px; margin: 10px 0; }
 .err-msg { color: #fb7185; font-size: 13px; min-height: 18px; margin: 4px 0 10px; }
 
-.topbar { position: sticky; top: 0; z-index: 100; background-color: var(--card); border-bottom: 2px solid var(--border); padding: 12px 16px; backdrop-filter: blur(8px); }
+.topbar { position: sticky; top: 0; z-index: 100; background-color: var(--card); border-bottom: 2px solid var(--border); padding: 12px 16px; }
 .top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand h1 { margin: 0; font-size: 19px; color: var(--accent); letter-spacing: 1px; }
@@ -117,7 +80,6 @@ body.theme-music .sky-fx { display: none; }
 .warn-btn { background-color: var(--accent2); color: #050814; border-color: var(--accent2); }
 .bug-btn { background-color: #ef4444; color: #ffffff; border: 2px solid #ffffff; font-weight: 900; }
 
-/* 4-TAB CATEGORY SWITCHER */
 .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .tab-btn { min-height: 40px; background-color: var(--sub); color: var(--dim); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; padding: 6px 8px; }
 .tab-btn.active { background-color: var(--accent); color: #050814; border-color: var(--accent); }
@@ -168,4 +130,3 @@ canvas { width: 100%; height: 210px; background-color: #02040a; border-radius: 1
 .saved-list li { background-color: var(--sub); padding: 11px 14px; border-radius: 8px; border-left: 4px solid var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .del-x { background: none; border: none; color: var(--accent2); font-weight: 800; font-size: 16px; cursor: pointer; }
 .fresh-badge { color: #34d399; font-size: 12px; font-weight: 700; }
- 
