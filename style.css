@@ -168,3 +168,4 @@ canvas { width: 100%; height: 210px; background-color: #02040a; border-radius: 1
 .saved-list li { background-color: var(--sub); padding: 11px 14px; border-radius: 8px; border-left: 4px solid var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .del-x { background: none; border: none; color: var(--accent2); font-weight: 800; font-size: 16px; cursor: pointer; }
 .fresh-badge { color: #34d399; font-size: 12px; font-weight: 700; }
+ 

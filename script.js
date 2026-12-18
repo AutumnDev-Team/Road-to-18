@@ -1,19 +1,45 @@
 const el = (id) => document.getElementById(id);
 let panicMode = false;
+
+function refreshBackupCode(markFresh) {
+  if (panicMode) return;
+  const dump = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("rt18_")) dump[k] = localStorage.getItem(k);
+  }
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(dump))));
+  if (el("backupBox")) el("backupBox").value = code;
+  if (markFresh && el("backupFreshBadge")) el("backupFreshBadge").textContent = "• Auto-Updated!";
+}
+
 const readData = (k, def) => {
   if (panicMode) return def;
   try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; }
 };
-const writeData = (k, v) => { if (!panicMode) localStorage.setItem(k, JSON.stringify(v)); };
+const writeData = (k, v) => {
+  if (!panicMode) {
+    localStorage.setItem(k, JSON.stringify(v));
+    refreshBackupCode(true);
+  }
+};
 
-// --- 1. 3-MODE DECOY SHIELD, EDITABLE NOTES & CALCULATOR ---
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+    btn.classList.add("active");
+    el(btn.dataset.tab).classList.remove("hidden");
+  };
+});
+
 const decoy = el("decoyOverlay");
 const openDecoy = () => decoy.classList.remove("hidden");
 const closeDecoy = () => decoy.classList.add("hidden");
 
 document.addEventListener("dblclick", (e) => {
   if (!decoy.classList.contains("hidden")) return;
-  if (!e.target.closest("button, input, select, textarea, a, canvas")) openDecoy();
+  if (!e.target.closest("button, input, select, textarea, a, canvas, .bubble")) openDecoy();
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") openDecoy(); });
 el("btnDecoy").onclick = openDecoy;
@@ -44,8 +70,7 @@ el("saveDecoyBtn").onclick = () => {
 
 let calcExpr = "";
 ["7","8","9","/","4","5","6","*","1","2","3","-","C","0","=","+"].forEach((k) => {
-  const btn = document.createElement("button");
-  btn.textContent = k;
+  const btn = document.createElement("button"); btn.textContent = k;
   if ("/*-+=".includes(k)) btn.className = "op";
   btn.onclick = () => {
     if (k === "C") { calcExpr = ""; el("calcDisp").value = "0"; }
@@ -57,7 +82,6 @@ let calcExpr = "";
   el("calcKeys").appendChild(btn);
 });
 
-// --- 2. THEMES, CUSTOM ACCENT COLOR, CLOAK, EXIT & BUGS ---
 function applyTheme(t) {
   document.body.className = t;
   el("selTheme").value = t;
@@ -91,15 +115,13 @@ el("btnOpenBugTop").onclick = openBug;
 el("btnOpenBugBottom").onclick = openBug;
 el("bugCloseBtn").onclick = closeBug;
 el("bugSubmitGhBtn").onclick = () => {
-  const area = el("bugArea").value;
-  const desc = el("bugText").value.trim() || "Describe bug...";
-  const title = encodeURIComponent(`[Bug V2.0] ${area}`);
+  const area = el("bugArea").value, desc = el("bugText").value.trim() || "Describe bug...";
+  const title = encodeURIComponent(`[Bug V3.0.1] ${area}`);
   const body = encodeURIComponent(`**Area:** ${area}\n**Details:**\n${desc}`);
   window.open(`https://github.com{title}&body=${body}`, "_blank");
   closeBug();
 };
 
-// --- 3. REAL PIN + PANIC PIN + IDLE LOCK ---
 function refreshPinUI() {
   const rp = localStorage.getItem("rt18_rpin"), pp = localStorage.getItem("rt18_ppin");
   el("pinStatus").textContent = rp ? `PIN Status: ON ${pp ? "(+ Panic PIN Active)" : ""}` : "PIN Status: Off";
@@ -123,27 +145,22 @@ el("clearPinsBtn").onclick = () => { localStorage.removeItem("rt18_rpin"); local
 el("btnLockNow").onclick = () => { if (!localStorage.getItem("rt18_rpin")) openDecoy(); else lockScreen(); };
 el("pinUnlockBtn").onclick = () => {
   const guess = el("pinUnlockIn").value;
-  if (guess === localStorage.getItem("rt18_rpin")) {
-    panicMode = false; el("pinOverlay").classList.add("hidden"); bootAll();
-  } else if (localStorage.getItem("rt18_ppin") && guess === localStorage.getItem("rt18_ppin")) {
-    panicMode = true; el("pinOverlay").classList.add("hidden"); bootAll();
-  } else { el("pinErr").textContent = "Incorrect PIN."; }
+  if (guess === localStorage.getItem("rt18_rpin")) { panicMode = false; el("pinOverlay").classList.add("hidden"); bootAll(); }
+  else if (localStorage.getItem("rt18_ppin") && guess === localStorage.getItem("rt18_ppin")) { panicMode = true; el("pinOverlay").classList.add("hidden"); bootAll(); }
+  else { el("pinErr").textContent = "Incorrect PIN."; }
 };
-
 let idleT = null;
 function resetIdle() { clearTimeout(idleT); idleT = setTimeout(lockScreen, 120000); }
 ["click", "touchstart", "keydown"].forEach((ev) => document.addEventListener(ev, resetIdle));
-resetIdle();
-refreshPinUI();
+resetIdle(); refreshPinUI();
 if (localStorage.getItem("rt18_rpin")) lockScreen();
-// --- 4. PROFILE, COUNTDOWN, MOOD & VENT SHREDDER ---
 function loadCustomProfile() {
   const p = readData("rt18_prof", { name: "", pron: "", motto: "", bday: "" });
   el("userNameIn").value = p.name; el("userPronIn").value = p.pron;
   el("userMottoIn").value = p.motto; el("bdayIn").value = p.bday;
   const who = p.name ? `${p.name}${p.pron ? ` (${p.pron})` : ""}'s` : "Your";
   el("heroGreeting").textContent = `${who} Road to 18 & Independence`;
-  el("heroMotto").textContent = p.motto || "Customize your name, pronouns, motto, and 18th birthday below. Double-click any blank space or press Escape for instant Decoy Shield.";
+  el("heroMotto").textContent = p.motto || "Customize your name, pronouns, motto, and 18th birthday below. Double-click any blank space or press Escape for Decoy Shield.";
 }
 el("saveProfBtn").onclick = () => {
   writeData("rt18_prof", { name: el("userNameIn").value.trim(), pron: el("userPronIn").value.trim(), motto: el("userMottoIn").value.trim(), bday: el("bdayIn").value });
@@ -162,18 +179,67 @@ function tickCountdown() {
 }
 setInterval(tickCountdown, 1000);
 
-document.querySelectorAll(".mood-btn").forEach((b) => { b.onclick = () => el("moodTipOut").textContent = b.dataset.tip; });
+function drawCapsules() {
+  const box = el("capList"), caps = readData("rt18_caps", Array()), bday = readData("rt18_prof", {}).bday;
+  const is18 = bday && (new Date() >= new Date(bday + "T00:00:00"));
+  box.innerHTML = "";
+  caps.forEach((c, i) => {
+    const d = document.createElement("div"); d.className = "sub-card";
+    d.innerHTML = `<div class="inline-row" style="justify-content:space-between"><b>${c.t} (${c.date})</b><div class="inline-row"><button type="button" class="mini-btn open-cap">${is18 ? "Read Letter" : "Unlock Early"}</button><button type="button" class="del-x">✕</button></div></div><p class="dim cap-body hidden" style="margin-top:8px; color:var(--text); white-space:pre-wrap;"></p>`;
+    d.querySelector(".open-cap").onclick = () => {
+      const rp = localStorage.getItem("rt18_rpin");
+      if (!is18 && rp) {
+        const g = prompt("Locked until your 18th birthday! Enter your 4-digit Real PIN to open early:");
+        if (g !== rp) { alert("Incorrect PIN."); return; }
+      }
+      const p = d.querySelector(".cap-body"); p.textContent = c.b; p.classList.remove("hidden");
+    };
+    d.querySelector(".del-x").onclick = () => { const a = readData("rt18_caps", Array()); a.splice(i, 1); writeData("rt18_caps", a); drawCapsules(); };
+    box.appendChild(d);
+  });
+}
+el("saveCapBtn").onclick = () => {
+  const t = el("capTitleIn").value.trim() || "Letter to 18-Year-Old Me", b = el("capBodyIn").value.trim(); if (!b) return;
+  const a = readData("rt18_caps", Array()); a.unshift({ t, b, date: new Date().toLocaleDateString() });
+  writeData("rt18_caps", a); el("capTitleIn").value = ""; el("capBodyIn").value = ""; drawCapsules();
+};
 
+function drawVisions() {
+  const box = el("visGrid"), arr = readData("rt18_vis", Array()); box.innerHTML = "";
+  arr.forEach((v, i) => {
+    const d = document.createElement("div"); d.className = "sub-card";
+    d.innerHTML = `<div class="inline-row" style="justify-content:space-between"><b>${v.t} <span class="pill">${v.d}</span></b><button type="button" class="del-x">✕</button></div>`;
+    d.querySelector(".del-x").onclick = () => { const a = readData("rt18_vis", Array()); a.splice(i, 1); writeData("rt18_vis", a); drawVisions(); };
+    box.appendChild(d);
+  });
+}
+el("addVisBtn").onclick = () => {
+  const t = el("visTitleIn").value.trim(), d = el("visDateIn").value.trim() || "18+"; if (!t) return;
+  const a = readData("rt18_vis", Array()); a.unshift({ t, d }); writeData("rt18_vis", a);
+  el("visTitleIn").value = ""; el("visDateIn").value = ""; drawVisions();
+};
+
+function drawMilestones() {
+  const ul = el("msList"), arr = readData("rt18_ms", Array()); ul.innerHTML = "";
+  arr.forEach((m, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span><span class="pill">${m.p}</span> ${m.t}</span><button type="button" class="del-x">✕</button>`;
+    li.querySelector(".del-x").onclick = () => { const a = readData("rt18_ms", Array()); a.splice(i, 1); writeData("rt18_ms", a); drawMilestones(); };
+    ul.appendChild(li);
+  });
+}
+el("addMsBtn").onclick = () => {
+  const t = el("msTextIn").value.trim(), p = el("msPhaseSel").value; if (!t) return;
+  const a = readData("rt18_ms", Array()); a.unshift({ p, t }); writeData("rt18_ms", a); el("msTextIn").value = ""; drawMilestones();
+};
+
+document.querySelectorAll(".mood-btn").forEach((b) => { b.onclick = () => el("moodTipOut").textContent = b.dataset.tip; });
 el("burnBtn").onclick = () => {
   const box = el("ventBox"); if (!box.value.trim()) return;
   box.classList.add("burning"); el("burnMsg").textContent = "Burning to ash...";
-  setTimeout(() => {
-    box.value = ""; box.classList.remove("burning"); el("burnMsg").textContent = "Gone. Zero trace saved.";
-    setTimeout(() => el("burnMsg").textContent = "", 2500);
-  }, 850);
+  setTimeout(() => { box.value = ""; box.classList.remove("burning"); el("burnMsg").textContent = "Gone. Zero trace saved."; setTimeout(() => el("burnMsg").textContent = "", 2500); }, 850);
 };
 
-// --- 5. BREATHING & MULTI-LAYER AMBIENT SOUND MIXER ---
 let breathBusy = false;
 el("breathBtn").onclick = () => {
   if (breathBusy) return; breathBusy = true;
@@ -189,8 +255,7 @@ function initMixer() {
   mixCtx = new (window.AudioContext || window.webkitAudioContext)();
   const sr = mixCtx.sampleRate, len = sr * 3;
   ["brown", "rain", "fire"].forEach((type) => {
-    const buf = mixCtx.createBuffer(1, len, sr), d = buf.getChannelData(0);
-    let last = 0;
+    const buf = mixCtx.createBuffer(1, len, sr), d = buf.getChannelData(0); let last = 0;
     for (let i = 0; i < len; i++) {
       const w = Math.random() * 2 - 1;
       if (type === "brown") { last = (last + 0.02 * w) / 1.02; d[i] = last * 2.5; }
@@ -198,15 +263,12 @@ function initMixer() {
       else { d[i] = Math.random() > 0.996 ? (Math.random() * 2 - 1) * 0.9 : w * 0.03; }
     }
     const src = mixCtx.createBufferSource(); src.buffer = buf; src.loop = true;
-    const g = mixCtx.createGain(); g.gain.value = 0;
-    src.connect(g); g.connect(mixCtx.destination); src.start();
-    gains[type] = g;
+    const g = mixCtx.createGain(); g.gain.value = 0; src.connect(g); g.connect(mixCtx.destination); src.start(); gains[type] = g;
   });
 }
 [["volBrown","brown"],["volRain","rain"],["volFire","fire"]].forEach(([id, key]) => {
   el(id).oninput = (e) => {
-    initMixer();
-    if (mixCtx.state === "suspended") mixCtx.resume();
+    initMixer(); if (mixCtx.state === "suspended") mixCtx.resume();
     gains[key].gain.setValueAtTime((e.target.value / 100) * 0.4, mixCtx.currentTime);
   };
 });
@@ -214,163 +276,81 @@ el("stopAudioBtn").onclick = () => {
   ["volBrown","volRain","volFire"].forEach((id) => el(id).value = 0);
   if (mixCtx) Object.values(gains).forEach((g) => g.gain.setValueAtTime(0, mixCtx.currentTime));
 };
-
-// --- 6. NEON DISTRACTION PAD & CONSTELLATION DUMP ---
-const dCvs = el("distractCanvas"), dCtx = dCvs.getContext("2d");
-let drawing = false, hue = 190;
-function drawGlow(e) {
-  if (!drawing) return;
-  const r = dCvs.getBoundingClientRect();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-  const x = (clientX - r.left) * (dCvs.width / r.width);
-  const y = (clientY - r.top) * (dCvs.height / r.height);
-  hue = (hue + 2) % 360;
-  dCtx.fillStyle = `hsla(${hue}, 90%, 65%, 0.75)`;
-  dCtx.beginPath(); dCtx.arc(x, y, 7, 0, Math.PI * 2); dCtx.fill();
-}
-dCvs.addEventListener("mousedown", (e) => { drawing = true; drawGlow(e); });
-dCvs.addEventListener("mousemove", drawGlow);
-window.addEventListener("mouseup", () => drawing = false);
-dCvs.addEventListener("touchstart", (e) => { drawing = true; drawGlow(e); });
-dCvs.addEventListener("touchmove", drawGlow);
-window.addEventListener("touchend", () => drawing = false);
-el("clearDistractBtn").onclick = () => dCtx.clearRect(0, 0, dCvs.width, dCvs.height);
-
-function drawStars() {
-  const cvs = el("starCanvas"), ctx = cvs.getContext("2d");
-  const stars = readData("rt18_stars", []);
-  ctx.clearRect(0, 0, cvs.width, cvs.height);
-  ctx.strokeStyle = "rgba(125, 211, 252, 0.35)"; ctx.lineWidth = 1.5;
-  stars.forEach((s, i) => { if (i > 0) { ctx.beginPath(); ctx.moveTo(stars[i - 1].x, stars[i - 1].y); ctx.lineTo(s.x, s.y); ctx.stroke(); } });
-  stars.forEach((s) => {
-    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(s.x, s.y, 4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#7dd3fc"; ctx.font = "12px Arial"; ctx.fillText(s.t, s.x + 8, s.y + 4);
-  });
-}
-el("addStarBtn").onclick = () => {
-  const t = el("starIn").value.trim(); if (!t) return;
-  const stars = readData("rt18_stars", []);
-  stars.push({ t, x: 30 + Math.random() * 310, y: 25 + Math.random() * 170 });
-  writeData("rt18_stars", stars); el("starIn").value = ""; drawStars();
-};
-el("clearStarBtn").onclick = () => { writeData("rt18_stars", []); drawStars(); };
-// --- 7. TIME CAPSULE LETTERS TO 18-YEAR-OLD ME ---
-function drawCapsules() {
-  const box = el("capList"), caps = readData("rt18_caps", []), bday = readData("rt18_prof", {}).bday;
-  const is18 = bday && (new Date() >= new Date(bday + "T00:00:00"));
-  box.innerHTML = "";
-  caps.forEach((c, i) => {
-    const d = document.createElement("div"); d.className = "sub-card";
-    d.innerHTML = `<div class="inline-row" style="justify-content:space-between"><b>${c.t} (Written ${c.date})</b><div class="inline-row"><button type="button" class="mini-btn open-cap">${is18 ? "Read Letter" : "Unlock Early"}</button><button type="button" class="del-x">✕</button></div></div><p class="dim cap-body hidden" style="margin-top:8px; color:var(--text); white-space:pre-wrap;"></p>`;
-    d.querySelector(".open-cap").onclick = () => {
-      const rp = localStorage.getItem("rt18_rpin");
-      if (!is18 && rp) {
-        const g = prompt("Locked until your 18th birthday! Enter your 4-digit Real PIN to open early:");
-        if (g !== rp) { alert("Incorrect PIN."); return; }
-      }
-      const p = d.querySelector(".cap-body"); p.textContent = c.b; p.classList.remove("hidden");
-    };
-    d.querySelector(".del-x").onclick = () => { const a = readData("rt18_caps", []); a.splice(i, 1); writeData("rt18_caps", a); drawCapsules(); };
-    box.appendChild(d);
-  });
-}
-el("saveCapBtn").onclick = () => {
-  const t = el("capTitleIn").value.trim() || "Letter to 18-Year-Old Me", b = el("capBodyIn").value.trim();
-  if (!b) return;
-  const a = readData("rt18_caps", []); a.unshift({ t, b, date: new Date().toLocaleDateString() });
-  writeData("rt18_caps", a); el("capTitleIn").value = ""; el("capBodyIn").value = ""; drawCapsules();
-};
-
-// --- 8. PAYCHECK BUDGETER, IMPULSE CHECKER & SAVINGS JARS ---
-el("calcPayBtn").onclick = () => {
-  const w = parseFloat(el("wageIn").value), h = parseFloat(el("hoursIn").value);
-  if (!w || !h) { el("payOut").textContent = "Enter wage and hours."; return; }
-  const mo = w * h * 4.33;
-  el("payOut").innerHTML = `Est. Monthly Gross: <b>$${mo.toFixed(0)}</b><br>• 50% Needs/Dorm: $${(mo*0.5).toFixed(0)} | 30% Fun/Gear: $${(mo*0.3).toFixed(0)} | 20% 18+ Savings: $${(mo*0.2).toFixed(0)}`;
-};
-el("calcImpBtn").onclick = () => {
-  const item = el("impNameIn").value.trim() || "This item", price = parseFloat(el("impPriceIn").value), wage = parseFloat(el("wageIn").value) || 15;
-  if (!price) { el("impOut").textContent = "Enter item price."; return; }
-  el("impOut").innerHTML = `<b>${item} ($${price})</b> = <b>${(price / wage).toFixed(1)} hours</b> of work at $${wage}/hr.`;
-};
-
-function drawJars() {
-  const box = el("jarList"), jars = readData("rt18_jars", []); box.innerHTML = "";
-  jars.forEach((j, i) => {
-    const pct = Math.min(100, Math.round((j.s / j.g) * 100));
-    const d = document.createElement("div"); d.className = "sub-card";
-    d.innerHTML = `<div class="inline-row" style="justify-content:space-between"><b>${j.n} ($${j.s} / $${j.g} — ${pct}%)</b><div class="inline-row"><button type="button" class="mini-btn plus-btn">+$10</button><button type="button" class="del-x">✕</button></div></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>`;
-    d.querySelector(".plus-btn").onclick = () => { const a = readData("rt18_jars", []); a[i].s += 10; writeData("rt18_jars", a); drawJars(); };
-    d.querySelector(".del-x").onclick = () => { const a = readData("rt18_jars", []); a.splice(i, 1); writeData("rt18_jars", a); drawJars(); };
-    box.appendChild(d);
-  });
-}
-el("addJarBtn").onclick = () => {
-  const n = el("jarNameIn").value.trim(), s = parseFloat(el("jarSavedIn").value) || 0, g = parseFloat(el("jarGoalIn").value);
-  if (!n || !g || g <= 0) return;
-  const a = readData("rt18_jars", []); a.unshift({ n, s, g }); writeData("rt18_jars", a);
-  el("jarNameIn").value = ""; el("jarSavedIn").value = ""; el("jarGoalIn").value = ""; drawJars();
-};
-
-// --- 9. GPA, COLLEGE BOARD, PHASED TIMELINE & BACKUP ---
-el("calcGpaBtn").onclick = () => {
-  const cur = parseFloat(el("curGpaIn").value), cred = parseFloat(el("curCredIn").value), nxt = parseFloat(el("nextGradeIn").value);
-  if (isNaN(cur) || isNaN(cred) || isNaN(nxt)) { el("gpaOut").textContent = "Fill all 3"; return; }
-  el("gpaOut").textContent = (((cur * cred) + nxt) / (cred + 1)).toFixed(2);
-};
-
 function drawColleges() {
-  const grid = el("colGrid"), cols = readData("rt18_cols", []); grid.innerHTML = "";
+  const grid = el("colGrid");
+  const cols = readData("rt18_cols", Array());
+  grid.innerHTML = "";
   cols.forEach((c, i) => {
-    const d = document.createElement("div"); d.className = "sub-card";
-    d.innerHTML = `<div class="inline-row" style="justify-content:space-between"><h3>${c.n}</h3><button type="button" class="del-x">✕</button></div><p><b>Target:</b> ${c.g}</p><p class="dim">${c.note}</p>`;
-    d.querySelector(".del-x").onclick = () => { const a = readData("rt18_cols", []); a.splice(i, 1); writeData("rt18_cols", a); drawColleges(); };
+    const d = document.createElement("div");
+    d.className = "sub-card";
+    d.innerHTML = `<div class="inline-row" style="justify-content:space-between"><b>${c.n} (${c.g})</b><button type="button" class="del-x">✕</button></div><p class="dim">${c.note}</p>`;
+    d.querySelector(".del-x").onclick = () => {
+      const a = readData("rt18_cols", Array());
+      a.splice(i, 1);
+      writeData("rt18_cols", a);
+      drawColleges();
+    };
     grid.appendChild(d);
   });
 }
-el("addColBtn").onclick = () => {
-  const n = el("colNameIn").value.trim(), g = el("colGpaIn").value.trim(), note = el("colNoteIn").value.trim();
-  if (!n) return;
-  const a = readData("rt18_cols", []); a.unshift({ n, g, note }); writeData("rt18_cols", a);
-  el("colNameIn").value = ""; el("colGpaIn").value = ""; el("colNoteIn").value = ""; drawColleges();
-};
 
-function drawMilestones() {
-  const ul = el("msList"), arr = readData("rt18_ms", []); ul.innerHTML = "";
-  arr.forEach((m, i) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<span><span class="pill">${m.p}</span> ${m.t}</span><button type="button" class="del-x">✕</button>`;
-    li.querySelector(".del-x").onclick = () => { const a = readData("rt18_ms", []); a.splice(i, 1); writeData("rt18_ms", a); drawMilestones(); };
-    ul.appendChild(li);
-  });
-}
-el("addMsBtn").onclick = () => {
-  const t = el("msTextIn").value.trim(), p = el("msPhaseSel").value; if (!t) return;
-  const a = readData("rt18_ms", []); a.unshift({ p, t }); writeData("rt18_ms", a); el("msTextIn").value = ""; drawMilestones();
+el("addColBtn").onclick = () => {
+  const n = el("colNameIn").value.trim();
+  const g = el("colGpaIn").value.trim();
+  const note = el("colNoteIn").value.trim();
+  if (!n) return;
+  const a = readData("rt18_cols", Array());
+  a.unshift({ n, g, note });
+  writeData("rt18_cols", a);
+  el("colNameIn").value = "";
+  el("colGpaIn").value = "";
+  el("colNoteIn").value = "";
+  drawColleges();
 };
 
 el("exportBtn").onclick = () => {
-  const dump = {};
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (k && k.startsWith("rt18_")) dump[k] = localStorage.getItem(k);
-  }
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify(dump))));
-  el("backupBox").value = code;
-  if (navigator.clipboard) navigator.clipboard.writeText(code);
-  el("exportBtn").textContent = "Copied!"; setTimeout(() => el("exportBtn").textContent = "Copy Backup", 1400);
+  refreshBackupCode(false);
+  if (navigator.clipboard) navigator.clipboard.writeText(el("backupBox").value);
+  el("exportBtn").textContent = "Copied!";
+  setTimeout(() => { el("exportBtn").textContent = "Copy Fresh Backup"; }, 1400);
 };
+
 el("importBtn").onclick = () => {
   try {
     const parsed = JSON.parse(decodeURIComponent(escape(atob(el("backupBox").value.trim()))));
-    Object.keys(parsed).forEach((k) => { if (k.startsWith("rt18_")) localStorage.setItem(k, parsed[k]); });
+    Object.keys(parsed).forEach((k) => {
+      if (k.startsWith("rt18_")) localStorage.setItem(k, parsed[k]);
+    });
     window.location.reload();
-  } catch { el("backupBox").value = "Invalid code!"; }
+  } catch {
+    el("backupBox").value = "Invalid code!";
+  }
 };
-el("wipeBtn").onclick = () => { localStorage.clear(); window.location.reload(); };
+
+el("wipeBtn").onclick = () => {
+  localStorage.clear();
+  window.location.reload();
+};
 
 function bootAll() {
-  loadCustomDecoy(); loadCustomProfile(); tickCountdown(); drawStars(); drawCapsules(); drawJars(); drawColleges(); drawMilestones();
+  loadCustomDecoy();
+  loadCustomProfile();
+  tickCountdown();
+  drawCapsules();
+  drawVisions();
+  drawMilestones();
+  drawStars();
+  buildBubbles();
+  wireSimpleList("rt18_comf", "comfIn", "addComfBtn", "comfUl");
+  drawHabits();
+  wireSimpleList("rt18_wins", "winIn", "addWinBtn", "winUl");
+  wireSimpleList("rt18_trig", "trigIn", "addTrigBtn", "trigUl");
+  drawWheel();
+  drawJars();
+  drawDorm();
+  drawColleges();
+  wireSimpleList("rt18_skills", "resSkillIn", "addSkillBtn", "skillUl");
+  refreshBackupCode(false);
 }
+
 bootAll();

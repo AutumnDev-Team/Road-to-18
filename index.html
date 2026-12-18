@@ -11,6 +11,7 @@
 <body>
 
 <div class="sky-fx"><div class="shooting-star"></div><div class="shooting-star"></div></div>
+<div class="music-fx"><span>♪</span><span>♫</span><span>♬</span><span>♩</span></div>
 
 <div id="decoyOverlay" class="decoy decoy-history hidden">
   <div class="decoy-bar">
@@ -54,12 +55,12 @@
   <div class="card modal-box stack">
     <span class="pill">AUTUMNDEV-TEAM BUG TRACKER</span>
     <h2>Report a Bug</h2>
-    <p class="dim">Spot a glitch in Road to 18 V2.0? Report it directly to our GitHub Issues tracker.</p>
+    <p class="dim">Spot a glitch in V3.0.1? Report it directly to our GitHub Issues tracker.</p>
     <select id="bugArea">
-      <option value="Safety Shield / Panic PIN">Area: Safety Shield / Panic PIN</option>
-      <option value="Sound Mixer / Sensory Pad">Area: Sound Mixer / Sensory Pad</option>
-      <option value="Time Capsule / Budget / GPA">Area: Time Capsule / Budget / GPA</option>
-      <option value="Themes / Customization">Area: Themes / Customization</option>
+      <option value="Themes & Colors">Area: Themes &amp; Colors</option>
+      <option value="Safety Shield / Panic PIN / Backup">Area: Safety Shield / PIN / Backup</option>
+      <option value="Mental Health & Calm Tools">Area: Mental Health &amp; Calm Tools</option>
+      <option value="Adulting, Money & School">Area: Adulting, Money &amp; School</option>
     </select>
     <textarea id="bugText" placeholder="Describe what happened..."></textarea>
     <div class="inline-row">
@@ -72,18 +73,21 @@
 <header class="topbar">
   <div class="top-row">
     <div class="brand">
-      <span class="pill">V2.0</span>
+      <span class="pill">V3.0.1</span>
       <h1>ROAD TO 18</h1>
     </div>
     <div class="controls">
       <button type="button" id="btnOpenBugTop" class="mini-btn bug-btn">REPORT A BUG</button>
       <select id="selTheme" class="mini-select">
         <option value="">Theme: Starry Night Sky</option>
-        <option value="theme-goth">Theme: Goth Vampire</option>
+        <option value="theme-puregoth">Theme: Pure Goth (Black &amp; Grey)</option>
+        <option value="theme-blue">Theme: Deep Blue</option>
+        <option value="theme-purple">Theme: Midnight Purple</option>
+        <option value="theme-music">Theme: Music Note Stage</option>
+        <option value="theme-vampire">Theme: Crimson Vampire</option>
         <option value="theme-trans">Theme: Trans Pride</option>
         <option value="theme-forest">Theme: Forest Cabin</option>
         <option value="theme-cyber">Theme: Cyber Y2K</option>
-        <option value="theme-lavender">Theme: Lavender Dusk</option>
       </select>
       <input type="color" id="customAccentIn" class="color-pick" value="#7dd3fc" title="Custom Accent Color">
       <button type="button" id="btnCloak" class="mini-btn">Tab Cloak: OFF</button>
@@ -92,188 +96,330 @@
       <button type="button" id="btnQuickExit" class="mini-btn warn-btn">Quick Exit</button>
     </div>
   </div>
-  <nav class="jump-bar">
-    <a href="#sec-countdown" class="jump-link">1. Countdown</a>
-    <a href="#sec-shredder" class="jump-link">2. Mood &amp; Shredder</a>
-    <a href="#sec-calm" class="jump-link">3. Sound Mixer</a>
-    <a href="#sec-stars" class="jump-link">4. Sensory &amp; Stars</a>
-    <a href="#sec-capsule" class="jump-link">5. Time Capsule</a>
-    <a href="#sec-money" class="jump-link">6. Paycheck &amp; Jars</a>
-    <a href="#sec-school" class="jump-link">7. GPA &amp; Colleges</a>
-    <a href="#sec-future" class="jump-link">8. 18+ Timeline</a>
-    <a href="#sec-safety" class="jump-link">9. Max Safety</a>
-  </nav>
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-1">1. Horizon &amp; Capsule</button>
+    <button type="button" class="tab-btn" data-tab="tab-2">2. Mental Health</button>
+    <button type="button" class="tab-btn" data-tab="tab-3">3. Habits &amp; Scripts</button>
+    <button type="button" class="tab-btn" data-tab="tab-4">4. Adulting &amp; Money</button>
+  </div>
 </header>
 <main class="container">
-  <section id="sec-countdown" class="card hero">
-    <span class="pill">1. PERSONALIZED HORIZON</span>
-    <h2 id="heroGreeting">Your Road to 18 &amp; Independence</h2>
-    <p id="heroMotto" class="dim">Customize your name, pronouns, motto, and 18th birthday below. Double-click any blank space or press Escape for instant Decoy Shield.</p>
-
-    <div class="inline-row gap-top">
-      <input id="userNameIn" placeholder="Your Name (Optional)">
-      <input id="userPronIn" placeholder="Pronouns (e.g., she/her, they/them)">
-      <input id="userMottoIn" placeholder="Your Personal Goal / Motto...">
-    </div>
-    <div class="inline-row gap-top">
-      <input id="bdayIn" type="date">
-      <button type="button" id="saveProfBtn" class="btn blue">Save Customization</button>
-    </div>
-
-    <div class="countdown-grid">
-      <div class="cd-box"><b id="cdDays">--</b><span>Days</span></div>
-      <div class="cd-box"><b id="cdHours">--</b><span>Hours</span></div>
-      <div class="cd-box"><b id="cdMins">--</b><span>Minutes</span></div>
-      <div class="cd-box"><b id="cdSecs">--</b><span>Seconds</span></div>
-    </div>
-  </section>
-
-  <section id="sec-shredder" class="card">
-    <span class="pill pink">2. MENTAL HEALTH CHECK-IN</span>
-    <h2>Low-Energy Mood Check &amp; No-Trace Vent Shredder</h2>
-    <div class="inline-row">
-      <button type="button" class="mini-btn mood-btn" data-tip="10% Battery: Drink a sip of water, drop your shoulders, and zero guilt for resting today.">10% Battery</button>
-      <button type="button" class="mini-btn mood-btn" data-tip="Overthinking: Dump the thoughts into the Star Canvas below or turn on Rain + Brown Noise.">Overthinking</button>
-      <button type="button" class="mini-btn mood-btn" data-tip="Frustrated: Type everything out in the red box below and set it on fire with zero trace.">Frustrated</button>
-      <button type="button" class="mini-btn mood-btn" data-tip="Doing Okay: Stack one tiny win on your 18+ Timeline or Savings Jar today!">Doing Okay</button>
-    </div>
-    <p id="moodTipOut" class="dim gap-top" style="color:var(--accent); font-weight:700;">Tap how your battery feels right now for a zero-pressure idea.</p>
-
-    <textarea id="ventBox" class="gap-top" placeholder="Let it all out here... zero trace is ever saved..."></textarea>
-    <div class="inline-row gap-top">
-      <button type="button" id="burnBtn" class="btn fire">Set It on Fire (Zero Trace)</button>
-      <span id="burnMsg" class="dim"></span>
-    </div>
-  </section>
-
-  <section id="sec-calm" class="card">
-    <span class="pill pink">3. AMBIENT SOUND MIXER &amp; BREATH</span>
-    <h2>4-4-6 Breathing &amp; Multi-Layer Soundscape Mixer</h2>
-    <div class="two-col">
-      <div class="sub-card center stack">
-        <h3>4-4-6 Grounding Breath</h3>
-        <p id="breathLbl" style="font-size:18px; font-weight:700; margin:10px 0;">Ready</p>
-        <button type="button" id="breathBtn" class="btn blue">Start 14s Cycle</button>
+  <div id="tab-1" class="tab-panel">
+    <section class="card hero">
+      <span class="pill">PERSONALIZED HORIZON</span>
+      <h2 id="heroGreeting">Your Road to 18 &amp; Independence</h2>
+      <p id="heroMotto" class="dim">Customize your name, pronouns, motto, and 18th birthday below. Double-click any blank space or press Escape for Decoy Shield.</p>
+      <div class="inline-row gap-top">
+        <input id="userNameIn" placeholder="Your Name (Optional)">
+        <input id="userPronIn" placeholder="Pronouns (e.g., she/her, they/them)">
+        <input id="userMottoIn" placeholder="Your Personal Goal / Motto...">
       </div>
-      <div class="sub-card stack">
-        <h3>Ambient Sound Mixer (Slide to Mix)</h3>
-        <label class="dim">Deep Brown Noise <input type="range" id="volBrown" min="0" max="100" value="0"></label>
-        <label class="dim">Rain on a Window <input type="range" id="volRain" min="0" max="100" value="0"></label>
-        <label class="dim">Soft Fireplace Crackle <input type="range" id="volFire" min="0" max="100" value="0"></label>
-        <button type="button" id="stopAudioBtn" class="btn outline">Mute All Audio</button>
+      <div class="inline-row gap-top">
+        <input id="bdayIn" type="date">
+        <button type="button" id="saveProfBtn" class="btn blue">Save Customization</button>
       </div>
-    </div>
-  </section>
+      <div class="countdown-grid">
+        <div class="cd-box"><b id="cdDays">--</b><span>Days</span></div>
+        <div class="cd-box"><b id="cdHours">--</b><span>Hours</span></div>
+        <div class="cd-box"><b id="cdMins">--</b><span>Minutes</span></div>
+        <div class="cd-box"><b id="cdSecs">--</b><span>Seconds</span></div>
+      </div>
+    </section>
 
-  <section id="sec-stars" class="card">
-    <span class="pill pink">4. SENSORY DISTRACTION &amp; STARS</span>
-    <h2>Neon Glow Distraction Pad &amp; Constellation Dump</h2>
-    <div class="two-col">
+    <section class="card">
+      <span class="pill">TIME CAPSULE</span>
+      <h2>Sealed Letters to 18-Year-Old Me</h2>
+      <p class="dim">Your saved letters stay sealed until your 18th birthday date arrives (or unlock early with your Real PIN).</p>
       <div class="stack">
-        <h3>"I Need a Distraction" Glow Pad</h3>
-        <canvas id="distractCanvas" width="420" height="220"></canvas>
-        <button type="button" id="clearDistractBtn" class="btn outline">Clear Trails</button>
+        <input id="capTitleIn" placeholder="Letter Title">
+        <textarea id="capBodyIn" placeholder="Write to your future 18-year-old self..."></textarea>
+        <button type="button" id="saveCapBtn" class="btn blue">Seal Letter in Time Capsule</button>
       </div>
-      <div class="stack">
-        <h3>Midnight Constellation Brain Dump</h3>
-        <canvas id="starCanvas" width="420" height="220"></canvas>
-        <div class="inline-row">
-          <input id="starIn" placeholder="Place a thought as a star...">
-          <button type="button" id="addStarBtn" class="btn blue">Add</button>
-          <button type="button" id="clearStarBtn" class="btn outline">Clear</button>
+      <div id="capList" class="stack gap-top"></div>
+    </section>
+
+    <section class="card">
+      <span class="pill pink">VISION BOARD &amp; TIMELINE</span>
+      <h2>"Future Me" Vision Cards &amp; 18+ Roadmap</h2>
+      <div class="two-col">
+        <div class="sub-card stack">
+          <h3>Add Vision Card</h3>
+          <input id="visTitleIn" placeholder="Goal (e.g., Dorm + ESA Dog)">
+          <input id="visDateIn" placeholder="Target Year / Age">
+          <button type="button" id="addVisBtn" class="btn pink">Pin Vision Card</button>
+          <div id="visGrid" class="stack"></div>
+        </div>
+        <div class="sub-card stack">
+          <h3>Phased 18+ Milestone</h3>
+          <select id="msPhaseSel">
+            <option value="Now (Prep)">Phase: Now (Prep)</option>
+            <option value="At 18 (Day One)">Phase: At 18 (Day One)</option>
+            <option value="College & Career">Phase: College &amp; Career</option>
+          </select>
+          <input id="msTextIn" placeholder="Add milestone step...">
+          <button type="button" id="addMsBtn" class="btn blue">Add Milestone</button>
+          <ul id="msList" class="saved-list"></ul>
         </div>
       </div>
-    </div>
-  </section>
-  <section id="sec-capsule" class="card">
-    <span class="pill">5. TIME CAPSULE</span>
-    <h2>Sealed Letters to 18-Year-Old Me</h2>
-    <p class="dim">Write a letter to your future self. It stays locked until your 18th birthday date arrives (or unlock early with your Real PIN).</p>
-    <div class="stack">
-      <input id="capTitleIn" placeholder="Letter Title (e.g., Read this on my 18th birthday)">
-      <textarea id="capBodyIn" placeholder="Write to your future 18-year-old self..."></textarea>
-      <button type="button" id="saveCapBtn" class="btn blue">Seal Letter in Time Capsule</button>
-    </div>
-    <div id="capList" class="stack gap-top"></div>
-  </section>
+    </section>
+  </div>
 
-  <section id="sec-money" class="card">
-    <span class="pill">6. ADULTING MONEY TOOLS</span>
-    <h2>First-Paycheck Budgeter, Impulse Checker &amp; Savings Jars</h2>
-    <div class="two-col">
-      <div class="sub-card stack">
-        <h3>First-Paycheck Splitter</h3>
-        <div class="inline-row">
-          <input id="wageIn" type="number" step="0.25" placeholder="Hourly Wage ($)">
-          <input id="hoursIn" type="number" placeholder="Hours / Week">
+  <div id="tab-2" class="tab-panel hidden">
+    <section class="card">
+      <span class="pill pink">CHECK-IN &amp; SHREDDER</span>
+      <h2>Low-Energy Mood Check &amp; No-Trace Vent Shredder</h2>
+      <div class="inline-row">
+        <button type="button" class="mini-btn mood-btn" data-tip="10% Battery: Drink water, drop your shoulders, and zero guilt for resting today.">10% Battery</button>
+        <button type="button" class="mini-btn mood-btn" data-tip="Overthinking: Dump thoughts into the Star Canvas or turn on Rain + Brown Noise.">Overthinking</button>
+        <button type="button" class="mini-btn mood-btn" data-tip="Frustrated: Type everything in the red box below and set it on fire with zero trace.">Frustrated</button>
+        <button type="button" class="mini-btn mood-btn" data-tip="Doing Okay: Stack one tiny win on your Habit Streak or Savings Jar today!">Doing Okay</button>
+      </div>
+      <p id="moodTipOut" class="dim gap-top" style="color:var(--accent); font-weight:700;">Tap how your battery feels right now.</p>
+      <textarea id="ventBox" class="gap-top" placeholder="Let it all out here... zero trace is ever saved..."></textarea>
+      <div class="inline-row gap-top">
+        <button type="button" id="burnBtn" class="btn fire">Set It on Fire (Zero Trace)</button>
+        <span id="burnMsg" class="dim"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="pill pink">SOUND MIXER &amp; BREATH</span>
+      <h2>4-4-6 Breathing &amp; Multi-Layer Soundscape Mixer</h2>
+      <div class="two-col">
+        <div class="sub-card center stack">
+          <h3>4-4-6 Grounding Breath</h3>
+          <p id="breathLbl" style="font-size:18px; font-weight:700; margin:10px 0;">Ready</p>
+          <button type="button" id="breathBtn" class="btn blue">Start 14s Cycle</button>
         </div>
-        <button type="button" id="calcPayBtn" class="btn blue">Split Monthly Estimate</button>
-        <div id="payOut" class="dim"></div>
-      </div>
-      <div class="sub-card stack">
-        <h3>"Can I Afford It?" Impulse Checker</h3>
-        <div class="inline-row">
-          <input id="impNameIn" placeholder="Item Name">
-          <input id="impPriceIn" type="number" placeholder="Price ($)">
+        <div class="sub-card stack">
+          <h3>Ambient Sound Mixer</h3>
+          <label class="dim">Deep Brown Noise <input type="range" id="volBrown" min="0" max="100" value="0"></label>
+          <label class="dim">Rain on a Window <input type="range" id="volRain" min="0" max="100" value="0"></label>
+          <label class="dim">Soft Fireplace Crackle <input type="range" id="volFire" min="0" max="100" value="0"></label>
+          <button type="button" id="stopAudioBtn" class="btn outline">Mute All Audio</button>
         </div>
-        <button type="button" id="calcImpBtn" class="btn pink">Check Work Hours</button>
-        <div id="impOut" class="dim"></div>
       </div>
-    </div>
-    <div class="inline-row gap-top">
-      <input id="jarNameIn" placeholder="Savings Jar Goal (e.g., Dorm, 18+ Fund)">
-      <input id="jarSavedIn" type="number" min="0" placeholder="Saved ($)">
-      <input id="jarGoalIn" type="number" min="1" placeholder="Target ($)">
-      <button type="button" id="addJarBtn" class="btn blue">Create Jar</button>
-    </div>
-    <div id="jarList" class="stack gap-top"></div>
-  </section>
+    </section>
 
-  <section id="sec-school" class="card">
-    <span class="pill">7. GPA &amp; COLLEGE BOARD</span>
-    <h2>GPA Comeback Simulator &amp; College Comparison</h2>
-    <div class="two-col">
-      <div class="sub-card stack">
-        <h3>GPA Simulator</h3>
-        <input id="curGpaIn" type="number" step="0.01" min="0" max="4" placeholder="Current GPA (e.g., 2.75)">
-        <input id="curCredIn" type="number" step="0.5" min="0.5" placeholder="Completed Classes (e.g., 6)">
-        <input id="nextGradeIn" type="number" step="0.1" min="0" max="4" placeholder="New Class Grade (4.0=A)">
-        <button type="button" id="calcGpaBtn" class="btn blue">Calculate New GPA</button>
-        <p id="gpaOut" style="font-size:26px; font-weight:800; color:var(--accent); margin:4px 0;">--</p>
+    <section class="card">
+      <span class="pill pink">SENSORY &amp; STARS</span>
+      <h2>Neon Glow Pad, Bubble Pop &amp; Constellation Dump</h2>
+      <div class="two-col">
+        <div class="stack">
+          <h3>Neon Glow Distraction Pad</h3>
+          <canvas id="distractCanvas" width="420" height="210"></canvas>
+          <button type="button" id="clearDistractBtn" class="btn outline">Clear Trails</button>
+        </div>
+        <div class="stack">
+          <h3>Midnight Constellation Dump</h3>
+          <canvas id="starCanvas" width="420" height="210"></canvas>
+          <div class="inline-row">
+            <input id="starIn" placeholder="Place a thought as a star...">
+            <button type="button" id="addStarBtn" class="btn blue">Add</button>
+            <button type="button" id="clearStarBtn" class="btn outline">Clear</button>
+          </div>
+        </div>
       </div>
-      <div class="sub-card stack">
-        <h3>Target College / Program Card</h3>
-        <input id="colNameIn" placeholder="School (e.g., CU Denver)">
-        <input id="colGpaIn" placeholder="Target GPA / Major (e.g., 3.0+ History)">
-        <input id="colNoteIn" placeholder="Dorm / ESA / Aid Notes">
-        <button type="button" id="addColBtn" class="btn pink">Add School Card</button>
+      <div class="sub-card stack gap-top">
+        <div class="inline-row" style="justify-content:space-between"><h3>Sensory Bubble-Wrap Clicker</h3><button type="button" id="resetBubblesBtn" class="mini-btn">Reset Bubbles</button></div>
+        <div id="bubbleGrid" class="bubble-grid"></div>
       </div>
-    </div>
-    <div id="colGrid" class="two-col gap-top"></div>
-  </section>
+    </section>
 
-  <section id="sec-future" class="card">
-    <span class="pill">8. 18+ INDEPENDENCE TIMELINE</span>
-    <h2>Phased Milestone Roadmap</h2>
-    <div class="inline-row">
-      <select id="msPhaseSel">
-        <option value="Now (Prep)">Phase: Now (Prep)</option>
-        <option value="At 18 (Day One)">Phase: At 18 (Day One)</option>
-        <option value="College & Career">Phase: College &amp; Career</option>
-      </select>
-      <input id="msTextIn" placeholder="Add milestone step...">
-      <button type="button" id="addMsBtn" class="btn blue">Add Milestone</button>
-    </div>
-    <ul id="msList" class="saved-list"></ul>
-  </section>
+    <section class="card">
+      <span class="pill pink">COPING &amp; AFFIRMATIONS</span>
+      <h2>5-4-3-2-1 Grounding Card, Worry Tree &amp; Hype Deck</h2>
+      <div class="two-col">
+        <div class="sub-card stack">
+          <h3>"Bad Day" 5-4-3-2-1 &amp; Safe Comforts</h3>
+          <p class="dim">Name: <strong>5</strong> things you see • <strong>4</strong> you feel • <strong>3</strong> you hear • <strong>2</strong> you smell • <strong>1</strong> good thing about you.</p>
+          <div class="inline-row"><input id="comfIn" placeholder="Add safe comfort (song, pet, show)..."><button type="button" id="addComfBtn" class="btn blue">Save</button></div>
+          <ul id="comfUl" class="saved-list"></ul>
+        </div>
+        <div class="sub-card stack">
+          <h3>Affirmation Deck &amp; Overthinking Check</h3>
+          <p id="affQuote" class="dim" style="color:var(--text); font-weight:700;">"Your waiting season is temporary—your future is real."</p>
+          <div class="inline-row">
+            <button type="button" id="nextAffBtn" class="btn pink">Next Affirmation</button>
+            <button type="button" id="ctrlYesBtn" class="mini-btn">Can Control It</button>
+            <button type="button" id="ctrlNoBtn" class="mini-btn">Out of My Control</button>
+          </div>
+          <p id="ctrlOut" class="dim"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="tab-3" class="tab-panel hidden">
+    <section class="card">
+      <span class="pill">ZERO-GUILT HABITS</span>
+      <h2>Self-Care Streak Tracker (With Freeze / Rest Days)</h2>
+      <div class="inline-row">
+        <input id="habIn" placeholder="Add daily habit (e.g., Drink water, Voice warm-up, Study)...">
+        <button type="button" id="addHabBtn" class="btn blue">Add Habit</button>
+      </div>
+      <div id="habList" class="stack gap-top"></div>
+    </section>
 
-  <section id="sec-safety" class="card">
-    <span class="pill pink">9. MAX SAFETY, EDITABLE DECOY &amp; SUPPORT</span>
-    <h2>Real PIN, Panic PIN, Custom Decoy Notes &amp; 24/7 Help</h2>
+    <section class="card">
+      <span class="pill pink">DAILY WINS &amp; WIND-DOWN</span>
+      <h2>"Three Good Things" Log &amp; Night Wind-Down</h2>
+      <div class="two-col">
+        <div class="sub-card stack">
+          <h3>Good Things / Win Log</h3>
+          <div class="inline-row"><input id="winIn" placeholder="Log a small win today..."><button type="button" id="addWinBtn" class="btn pink">Save Win</button></div>
+          <ul id="winUl" class="saved-list"></ul>
+        </div>
+        <div class="sub-card stack">
+          <h3>Night Wind-Down Checklist</h3>
+          <label class="dim"><input type="checkbox"> Glass of water by bed</label>
+          <label class="dim"><input type="checkbox"> Drop shoulders &amp; unclench jaw</label>
+          <label class="dim"><input type="checkbox"> Cozy blankets / room temp set</label>
+          <label class="dim"><input type="checkbox"> Phone on charger / screen break</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="pill">SCRIPTS, TRIGGERS &amp; SPINNER</span>
+      <h2>Boundary Scripts, Safe-Zone Log &amp; Decision Wheel</h2>
+      <div class="two-col">
+        <div class="sub-card stack">
+          <h3>One-Click Boundary Scripts</h3>
+          <p id="bSc1" class="dim" style="color:var(--text);">"I need a quiet breather right now so I don't get overwhelmed. Let's talk in 20 minutes."</p>
+          <button type="button" class="mini-btn cpy-sc" data-src="bSc1">Copy Script</button>
+          <p id="bSc2" class="dim" style="color:var(--text);">"That topic isn't something I'm up for discussing today—let's switch subjects."</p>
+          <button type="button" class="mini-btn cpy-sc" data-src="bSc2">Copy Script</button>
+          <div class="inline-row gap-top"><input id="trigIn" placeholder="Log what drains vs. recharges you..."><button type="button" id="addTrigBtn" class="btn outline">Log</button></div>
+          <ul id="trigUl" class="saved-list"></ul>
+        </div>
+        <div class="sub-card center stack">
+          <h3>Decision Spinner Wheel</h3>
+          <canvas id="wheelCanvas" width="260" height="210"></canvas>
+          <div class="inline-row">
+            <input id="wheelOptIn" placeholder="Add wheel choice...">
+            <button type="button" id="addWheelBtn" class="mini-btn">Add</button>
+            <button type="button" id="spinWheelBtn" class="btn blue">Spin!</button>
+          </div>
+          <p id="wheelResult" style="font-weight:800; color:var(--accent); margin:4px 0;"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="tab-4" class="tab-panel hidden">
+    <section class="card">
+      <span class="pill">MONEY &amp; SAVINGS</span>
+      <h2>Paycheck Splitter, Impulse Checker &amp; Savings Jars</h2>
+      <div class="two-col">
+        <div class="sub-card stack">
+          <h3>First-Paycheck Splitter</h3>
+          <div class="inline-row">
+            <input id="wageIn" type="number" step="0.25" placeholder="Hourly Wage ($)">
+            <input id="hoursIn" type="number" placeholder="Hours / Week">
+          </div>
+          <button type="button" id="calcPayBtn" class="btn blue">Split Monthly Estimate</button>
+          <div id="payOut" class="dim"></div>
+        </div>
+        <div class="sub-card stack">
+          <h3>"Can I Afford It?" Impulse Checker</h3>
+          <div class="inline-row">
+            <input id="impNameIn" placeholder="Item Name">
+            <input id="impPriceIn" type="number" placeholder="Price ($)">
+          </div>
+          <button type="button" id="calcImpBtn" class="btn pink">Check Work Hours</button>
+          <div id="impOut" class="dim"></div>
+        </div>
+      </div>
+      <div class="inline-row gap-top">
+        <input id="jarNameIn" placeholder="Savings Jar Goal">
+        <input id="jarSavedIn" type="number" min="0" placeholder="Saved ($)">
+        <input id="jarGoalIn" type="number" min="1" placeholder="Target ($)">
+        <button type="button" id="addJarBtn" class="btn blue">Create Jar</button>
+      </div>
+      <div id="jarList" class="stack gap-top"></div>
+    </section>
+
+    <section class="card">
+      <span class="pill">DORM &amp; LIVING SIMULATOR</span>
+      <h2>18+ Move-Out Cost Checklist &amp; Monthly Rent Estimator</h2>
+      <div class="two-col">
+        <div class="sub-card stack">
+          <h3>Move-Out Gear Checklist (Total: $<span id="dormTotal">0</span>)</h3>
+          <div class="inline-row">
+            <input id="dormItemIn" placeholder="Item (e.g., Bedding, ESA Bed)">
+            <input id="dormCostIn" type="number" placeholder="Est. $">
+            <button type="button" id="addDormBtn" class="btn blue">Add</button>
+          </div>
+          <ul id="dormUl" class="saved-list"></ul>
+        </div>
+        <div class="sub-card stack">
+          <h3>Monthly Living Budget Simulator</h3>
+          <input id="livRentIn" type="number" placeholder="Rent / Dorm ($/mo)">
+          <input id="livFoodIn" type="number" placeholder="Food & Groceries ($/mo)">
+          <input id="livBillsIn" type="number" placeholder="Phone / Transit / Pet ($/mo)">
+          <button type="button" id="calcLivBtn" class="btn pink">Calculate Monthly Total</button>
+          <p id="livOut" style="font-weight:800; color:var(--accent);"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="pill">GPA, COLLEGES &amp; RESUME</span>
+      <h2>GPA Simulator, College Board &amp; Starter Resume</h2>
+      <div class="two-col">
+        <div class="sub-card stack">
+          <h3>GPA Simulator</h3>
+          <input id="curGpaIn" type="number" step="0.01" placeholder="Current GPA">
+          <input id="curCredIn" type="number" step="0.5" placeholder="Completed Classes">
+          <input id="nextGradeIn" type="number" step="0.1" placeholder="New Grade (4.0=A)">
+          <button type="button" id="calcGpaBtn" class="btn blue">Calculate New GPA</button>
+          <p id="gpaOut" style="font-size:24px; font-weight:800; color:var(--accent); margin:4px 0;">--</p>
+        </div>
+        <div class="sub-card stack">
+          <h3>College / Scholarship Card</h3>
+          <input id="colNameIn" placeholder="School or Scholarship Name">
+          <input id="colGpaIn" placeholder="Target GPA / Award ($)">
+          <input id="colNoteIn" placeholder="Notes / Deadline">
+          <button type="button" id="addColBtn" class="btn pink">Save Card</button>
+          <div id="colGrid" class="stack"></div>
+        </div>
+      </div>
+      <div class="sub-card stack gap-top">
+        <h3>First-Job Resume &amp; Skill Log</h3>
+        <div class="inline-row">
+          <input id="resSkillIn" placeholder="Add skill/project (e.g., HTML/CSS/JS Web Dev, Music, Pet Care)...">
+          <button type="button" id="addSkillBtn" class="btn blue">Add Skill</button>
+        </div>
+        <ul id="skillUl" class="saved-list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="pill pink">ADULTING GUIDES &amp; ID VAULT</span>
+      <h2>Plain-English Adulting Guides &amp; 18+ Paperwork Checklist</h2>
+      <div class="two-col">
+        <div class="sub-card stack">
+          <h3>Quick Adulting Cheat Sheet</h3>
+          <p class="dim"><strong>Bank Account at 18:</strong> Bring State ID + Social Security Number to open your own solo checking &amp; high-yield savings account.</p>
+          <p class="dim"><strong>Credit Score:</strong> Pay a starter card on time in full every month—never carry debt.</p>
+          <p class="dim"><strong>Informed Consent Care:</strong> At 18+, adult clinics only require ID, insurance (if used), and baseline blood labs.</p>
+        </div>
+        <div class="sub-card stack">
+          <h3>Important Documents Checklist</h3>
+          <label class="dim"><input type="checkbox"> Certified Birth Certificate</label>
+          <label class="dim"><input type="checkbox"> Social Security Card</label>
+          <label class="dim"><input type="checkbox"> State ID or Driver's License</label>
+          <label class="dim"><input type="checkbox"> High School Transcripts &amp; Immunization Record</label>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="card">
+    <span class="pill pink">MAX SAFETY, AUTO-BACKUP &amp; SUPPORT</span>
+    <h2>Real PIN, Panic PIN, Auto-Updating Backup &amp; 24/7 Help</h2>
     <div class="two-col">
       <div class="sub-card stack">
         <h3>Real PIN &amp; Panic PIN</h3>
-        <p class="dim">Real PIN unlocks your data &amp; time capsules. Panic PIN opens a clean empty workspace.</p>
         <div class="inline-row">
           <input id="realPinIn" type="password" maxlength="4" placeholder="Real 4-Digit PIN">
           <input id="panicPinIn" type="password" maxlength="4" placeholder="Panic 4-Digit PIN">
@@ -285,24 +431,23 @@
         <p id="pinStatus" class="dim">PIN Status: Off</p>
 
         <h3 class="gap-top">Customize Decoy Study Notes</h3>
-        <input id="decoyEditTitle" placeholder="Custom Decoy Header (e.g., Biology Notes)">
-        <textarea id="decoyEditBody" placeholder="Paste your real class notes here so Decoy Shield matches your current homework..."></textarea>
+        <input id="decoyEditTitle" placeholder="Custom Decoy Header">
+        <textarea id="decoyEditBody" placeholder="Paste real class notes here..."></textarea>
         <button type="button" id="saveDecoyBtn" class="btn outline">Save Custom Decoy Notes</button>
       </div>
 
       <div class="sub-card stack">
-        <h3>Encrypted Backup &amp; Emergency Wipe</h3>
+        <h3>Auto-Updating Backup Code <span id="backupFreshBadge" class="fresh-badge"></span></h3>
+        <p class="dim">Updates automatically every time you save anything—just tap Copy Fresh Backup to save in Notes!</p>
+        <input id="backupBox" placeholder="Auto-generated backup string...">
         <div class="inline-row">
-          <button type="button" id="exportBtn" class="btn pink">Copy Backup</button>
+          <button type="button" id="exportBtn" class="btn pink">Copy Fresh Backup</button>
           <button type="button" id="importBtn" class="btn outline">Restore</button>
+          <button type="button" id="wipeBtn" class="btn fire">Wipe All</button>
         </div>
-        <input id="backupBox" placeholder="Paste backup code here to restore...">
-        <button type="button" id="wipeBtn" class="btn fire">Emergency Wipe All Data</button>
 
         <h3 class="gap-top">Free 24/7 Confidential Support</h3>
-        <p class="dim"><strong>988 Lifeline:</strong> Call or Text 988 (24/7, free, confidential)</p>
-        <p class="dim"><strong>The Trevor Project:</strong> 1-866-488-7386 or Text START to 678-678</p>
-        <p class="dim"><strong>Trans Lifeline:</strong> 1-877-565-8860</p>
+        <p class="dim"><strong>988 Lifeline:</strong> Call or Text 988 | <strong>Trevor Project:</strong> 1-866-488-7386 or Text START to 678-678 | <strong>Trans Lifeline:</strong> 1-877-565-8860</p>
         <button type="button" id="btnOpenBugBottom" class="btn fire">REPORT A BUG TO AUTUMNDEV-TEAM</button>
       </div>
     </div>
