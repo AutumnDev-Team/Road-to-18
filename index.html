@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road to 18</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="decoyOverlay" class="decoy decoy-history hidden">
+  <div class="decoy-bar">
+    <span>Study &amp; Utility Mode</span>
+    <div class="inline-row">
+      <button type="button" class="decoy-btn mode-btn" data-mode="history">US History</button>
+      <button type="button" class="decoy-btn mode-btn" data-mode="calc">Calculator</button>
+      <button type="button" class="decoy-btn mode-btn" data-mode="update">System Update</button>
+      <button type="button" id="unlockDecoyBtn" class="decoy-btn">Return</button>
+    </div>
+  </div>
+  <div id="decoyHistoryView" class="decoy-page">
+    <h2>Chapter 7: Reconstruction &amp; Constitutional Amendments</h2>
+    <p><strong>13th Amendment (1865):</strong> Abolished slavery and involuntary servitude across the United States.</p>
+    <p><strong>14th Amendment (1868):</strong> Granted citizenship to all persons born or naturalized in the U.S. and guaranteed equal protection under the law.</p>
+    <p><strong>15th Amendment (1870):</strong> Prohibited denying the right to vote based on race, color, or previous condition of servitude.</p>
+  </div>
+  <div id="decoyCalcView" class="calc-box hidden">
+    <input id="calcDisp" class="calc-screen" value="0" readonly>
+    <div class="calc-grid" id="calcKeys"></div>
+  </div>
+  <div id="decoyUpdateView" class="decoy-page hidden" style="padding-top:80px; text-align:center;">
+    <h2>Working on updates — 64% complete</h2>
+    <p>Please keep your device on and plugged in. Your device may restart a few times.</p>
+  </div>
+</div>
+
+<div id="pinOverlay" class="modal-wrap hidden">
+  <div class="card modal-box center">
+    <span class="pill">MAX-PRIVACY VAULT</span>
+    <h2>Enter 4-Digit PIN</h2>
+    <p class="dim">Enter your PIN to unlock—or enter your Panic PIN for clean decoy mode.</p>
+    <input id="pinUnlockIn" type="password" maxlength="4" placeholder="••••" class="pin-input">
+    <p id="pinErr" class="err-msg"></p>
+    <div class="inline-row center-row">
+      <button type="button" id="pinUnlockBtn" class="btn blue">Unlock</button>
+      <button type="button" id="pinDecoyBtn" class="btn outline">Open Decoy Shield</button>
+    </div>
+  </div>
+</div>
+
+<div id="bugModal" class="modal-wrap hidden">
+  <div class="card modal-box stack">
+    <span class="pill">AUTUMNDEV-TEAM BUG TRACKER</span>
+    <h2>Report a Bug</h2>
+    <p class="dim">Spot a glitch in Road to 18? Report it directly to our GitHub Issues tracker.</p>
+    <select id="bugArea">
+      <option value="Safety Shield / Panic PIN">Area: Safety Shield / Panic PIN</option>
+      <option value="Vent Shredder / Calm Room">Area: Vent Shredder / Calm Room</option>
+      <option value="Countdown / GPA / Savings">Area: Countdown / GPA / Savings</option>
+      <option value="Themes / Customization">Area: Themes / Customization</option>
+    </select>
+    <textarea id="bugText" placeholder="Describe what happened..."></textarea>
+    <div class="inline-row">
+      <button type="button" id="bugSubmitGhBtn" class="btn fire">Send to GitHub Issues</button>
+      <button type="button" id="bugCloseBtn" class="btn outline">Close</button>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="top-row">
+    <div class="brand">
+      <span class="pill">V1.0</span>
+      <h1>ROAD TO 18</h1>
+    </div>
+    <div class="controls">
+      <button type="button" id="btnOpenBugTop" class="mini-btn bug-btn">REPORT A BUG</button>
+      <select id="selTheme" class="mini-select">
+        <option value="">Theme: Starry Night Sky</option>
+        <option value="theme-goth">Theme: Goth Vampire</option>
+        <option value="theme-trans">Theme: Trans Pride</option>
+        <option value="theme-forest">Theme: Forest Cabin</option>
+        <option value="theme-cyber">Theme: Cyber Y2K</option>
+        <option value="theme-lavender">Theme: Lavender Dusk</option>
+      </select>
+      <button type="button" id="btnCloak" class="mini-btn">Tab Cloak: OFF</button>
+      <button type="button" id="btnDecoy" class="mini-btn blue-btn">Decoy Shield</button>
+      <button type="button" id="btnLockNow" class="mini-btn">Lock PIN</button>
+      <button type="button" id="btnQuickExit" class="mini-btn warn-btn">Quick Exit</button>
+    </div>
+  </div>
+  <nav class="jump-bar">
+    <a href="#sec-countdown" class="jump-link">1. Profile &amp; Countdown</a>
+    <a href="#sec-shredder" class="jump-link">2. Vent Shredder</a>
+    <a href="#sec-calm" class="jump-link">3. Sensory Calm</a>
+    <a href="#sec-stars" class="jump-link">4. Star Dump</a>
+    <a href="#sec-gpa" class="jump-link">5. GPA Simulator</a>
+    <a href="#sec-savings" class="jump-link">6. Savings Jars</a>
+    <a href="#sec-future" class="jump-link">7. 18+ Roadmap</a>
+    <a href="#sec-safety" class="jump-link">8. Max Safety &amp; Help</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section id="sec-countdown" class="card hero">
+    <span class="pill">1. PERSONALIZED HORIZON</span>
+    <h2 id="heroGreeting">Your Road to 18 &amp; Independence</h2>
+    <p id="heroMotto" class="dim">Customize your name, pronouns, motto, and 18th birthday below. Double-click any blank space or press Escape for instant Decoy Shield.</p>
+
+    <div class="inline-row gap-top">
+      <input id="userNameIn" placeholder="Your Name (Optional)">
+      <input id="userPronIn" placeholder="Pronouns (e.g., she/her, they/them)">
+      <input id="userMottoIn" placeholder="Your Personal Goal / Motto...">
+    </div>
+    <div class="inline-row gap-top">
+      <input id="bdayIn" type="date">
+      <button type="button" id="saveProfBtn" class="btn blue">Save Customization</button>
+    </div>
+
+    <div class="countdown-grid">
+      <div class="cd-box"><b id="cdDays">--</b><span>Days</span></div>
+      <div class="cd-box"><b id="cdHours">--</b><span>Hours</span></div>
+      <div class="cd-box"><b id="cdMins">--</b><span>Minutes</span></div>
+      <div class="cd-box"><b id="cdSecs">--</b><span>Seconds</span></div>
+    </div>
+  </section>
+
+  <section id="sec-shredder" class="card">
+    <span class="pill pink">2. MENTAL HEALTH</span>
+    <h2>No-Trace "Set It on Fire" Vent Shredder</h2>
+    <p class="dim">Write whatever is weighing on you right now. Nothing typed here is ever saved—hit Set It on Fire to erase it completely.</p>
+    <textarea id="ventBox" placeholder="Let it all out here... zero trace is ever saved..."></textarea>
+    <div class="inline-row gap-top">
+      <button type="button" id="burnBtn" class="btn fire">Set It on Fire (Zero Trace)</button>
+      <span id="burnMsg" class="dim"></span>
+    </div>
+  </section>
+
+  <section id="sec-calm" class="card">
+    <span class="pill pink">3. SENSORY RESET</span>
+    <h2>4-4-6 Breathing &amp; Web-Audio Brown Noise</h2>
+    <div class="two-col">
+      <div class="sub-card center">
+        <h3>4-4-6 Grounding Breath</h3>
+        <p id="breathLbl" style="font-size:18px; font-weight:700; margin:10px 0;">Ready</p>
+        <button type="button" id="breathBtn" class="btn blue">Start 14s Cycle</button>
+      </div>
+      <div class="sub-card center">
+        <h3>Deep Brown Noise Generator</h3>
+        <p class="dim">Soft, low-frequency static hum to block out loud rooms or overthinking.</p>
+        <button type="button" id="noiseBtn" class="btn pink">Play Brown Noise</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-stars" class="card">
+    <span class="pill pink">4. LATE-NIGHT THOUGHTS</span>
+    <h2>Midnight Constellation Brain Dump</h2>
+    <p class="dim">Turn racing thoughts into glowing stars on your private night sky.</p>
+    <canvas id="starCanvas" width="800" height="220"></canvas>
+    <div class="inline-row gap-top">
+      <input id="starIn" placeholder="Type a thought or wish to place a star...">
+      <button type="button" id="addStarBtn" class="btn blue">Add Star</button>
+      <button type="button" id="clearStarBtn" class="btn outline">Clear Sky</button>
+    </div>
+  </section>
+
+  <section id="sec-gpa" class="card">
+    <span class="pill">5. SCHOOL PLANNING</span>
+    <h2>GPA Comeback &amp; Target Simulator</h2>
+    <div class="two-col">
+      <div class="stack">
+        <input id="curGpaIn" type="number" step="0.01" min="0" max="4" placeholder="Current GPA (e.g., 2.75)">
+        <input id="curCredIn" type="number" step="0.5" min="0.5" placeholder="Completed Classes/Credits (e.g., 6)">
+        <input id="nextGradeIn" type="number" step="0.1" min="0" max="4" placeholder="New Class Grade (4.0=A, 3.0=B)">
+        <button type="button" id="calcGpaBtn" class="btn blue">Calculate New GPA</button>
+      </div>
+      <div class="sub-card center">
+        <h3>Projected GPA</h3>
+        <p id="gpaOut" style="font-size:34px; font-weight:800; color:var(--accent); margin:10px 0;">--</p>
+        <p id="gpaTip" class="dim">See how one strong class pulls your average up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-savings" class="card">
+    <span class="pill">6. MONEY PLANNING</span>
+    <h2>Visual Savings Jars</h2>
+    <div class="inline-row">
+      <input id="jarNameIn" placeholder="Goal (e.g., First Apartment, Gear)">
+      <input id="jarSavedIn" type="number" min="0" placeholder="Saved ($)">
+      <input id="jarGoalIn" type="number" min="1" placeholder="Target ($)">
+      <button type="button" id="addJarBtn" class="btn pink">Create Jar</button>
+    </div>
+    <div id="jarList" class="stack gap-top"></div>
+  </section>
+
+  <section id="sec-future" class="card">
+    <span class="pill">7. FUTURE CHECKLIST</span>
+    <h2>18+ Independence &amp; Life Blueprint</h2>
+    <div class="inline-row">
+      <input id="stepIn" placeholder="Add a future milestone (e.g., Get state ID, Open bank account, Apply to college)...">
+      <button type="button" id="addStepBtn" class="btn blue">Add Step</button>
+    </div>
+    <ul id="stepUl" class="saved-list"></ul>
+  </section>
+
+  <section id="sec-safety" class="card">
+    <span class="pill pink">8. MAX SAFETY &amp; SUPPORT</span>
+    <h2>Real PIN, Panic PIN, Backup &amp; 24/7 Crisis Support</h2>
+    <div class="two-col">
+      <div class="sub-card stack">
+        <h3>Real PIN &amp; Panic PIN</h3>
+        <p class="dim">Real PIN unlocks your data. Panic PIN opens a clean decoy session if someone pressures you to unlock.</p>
+        <div class="inline-row">
+          <input id="realPinIn" type="password" maxlength="4" placeholder="Real 4-Digit PIN">
+          <input id="panicPinIn" type="password" maxlength="4" placeholder="Panic 4-Digit PIN">
+        </div>
+        <div class="inline-row">
+          <button type="button" id="savePinsBtn" class="btn blue">Save PINs</button>
+          <button type="button" id="clearPinsBtn" class="btn outline">Turn Off PINs</button>
+        </div>
+        <p id="pinStatus" class="dim">PIN Status: Off</p>
+
+        <h3 class="gap-top">Encrypted Backup &amp; Emergency Wipe</h3>
+        <div class="inline-row">
+          <button type="button" id="exportBtn" class="btn pink">Copy Backup</button>
+          <button type="button" id="importBtn" class="btn outline">Restore</button>
+        </div>
+        <input id="backupBox" placeholder="Paste backup code here to restore...">
+        <button type="button" id="wipeBtn" class="btn fire gap-top">Emergency Wipe All Data</button>
+      </div>
+
+      <div class="sub-card stack">
+        <h3>Free 24/7 Confidential Support</h3>
+        <p><strong>988 Suicide &amp; Crisis Lifeline:</strong> Call or Text 988 (24/7, free, confidential)</p>
+        <p><strong>The Trevor Project:</strong> Call 1-866-488-7386 or Text START to 678-678</p>
+        <p><strong>Trans Lifeline:</strong> 1-877-565-8860</p>
+        <p><strong>Crisis Text Line:</strong> Text HOME to 741741</p>
+        <button type="button" id="btnOpenBugBottom" class="btn fire gap-top">REPORT A BUG TO AUTUMNDEV-TEAM</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
